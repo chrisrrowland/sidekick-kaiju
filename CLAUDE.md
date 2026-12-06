@@ -66,4 +66,6 @@ actually rendered it.
 
 Published to npm as `sidekick-kaiju`. Releases are cut by tagging a GitHub Release
 matching `package.json`'s version (e.g. `v0.2.0`) — `.github/workflows/publish.yml`
-builds and publishes it automatically via a scoped `NPM_TOKEN`. Expires every 90 days.
+builds and publishes it automatically via npm trusted publishing (OIDC, `id-token: write`) —
+no `NPM_TOKEN` secret is involved. Since the package has zero runtime dependencies,
+devDependency-only security bumps don't require a new release.

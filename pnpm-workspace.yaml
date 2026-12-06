@@ -1,2 +1,9 @@
 allowBuilds:
   esbuild: true
+
+# Security overrides for transitive dev-only deps whose parents haven't widened
+# their ranges yet. Remove each once the parent package catches up.
+overrides:
+  # tsup@8 pins esbuild ^0.27; fix (Windows dev-server file read) is in >=0.28.1
+  "tsup>esbuild": ^0.28.1
+  "bundle-require>esbuild": ^0.28.1
